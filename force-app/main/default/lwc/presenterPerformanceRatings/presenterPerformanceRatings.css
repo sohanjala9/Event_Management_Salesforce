@@ -1,0 +1,54 @@
+.component-container {
+    background-color: #f3f4f6;
+    border-radius: 8px;
+}
+
+.rating-card {
+    background-color: #ffffff;
+    border: 1px solid #d8dde6;
+    border-radius: 0.5rem;
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.rating-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.07);
+}
+
+.rating-wrapper {
+    text-align: right;
+    border-left: 2px solid #005294;
+    padding-left: 1rem;
+}
+
+.rating-score {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #005294;
+}
+
+.rating-label {
+    font-size: 0.8rem;
+    color: #555;
+    text-transform: uppercase;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .rating-wrapper {
+        text-align: left;
+        border-left: none;
+        border-top: 2px solid #005294;
+        padding-left: 0;
+        padding-top: 1rem;
+        margin-top: 1rem;
+    }
+}

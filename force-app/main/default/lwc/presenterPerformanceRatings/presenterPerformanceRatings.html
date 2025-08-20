@@ -1,0 +1,63 @@
+<template>
+    <div class="component-container slds-p-around_large">
+        <h1 class="slds-text-heading_large page-title">My Performance Ratings</h1>
+        <p class="slds-text-body_regular slds-m-bottom_large">Filter and sort your past events to see how you performed.</p>
+
+        <lightning-card variant="Narrow">
+            <h2 slot="title">
+                <lightning-icon icon-name="utility:filterList" size="small"></lightning-icon>
+                <span class="slds-m-left_small">Filter & Sort</span>
+            </h2>
+            <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+                <lightning-layout multiple-rows="true">
+                    <lightning-layout-item size="12" medium-device-size="3" padding="around-small">
+                        <lightning-input type="date" label="Start Date" onchange={handleFilterChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" medium-device-size="3" padding="around-small">
+                        <lightning-input type="date" label="End Date" onchange={handleFilterChange}></lightning-input>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" medium-device-size="3" padding="around-small">
+                        <lightning-combobox label="Event Type" value={eventType} options={eventTypeOptions} onchange={handleFilterChange}></lightning-combobox>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="12" medium-device-size="3" padding="around-small">
+                        <lightning-combobox label="Sort By" value={sortBy} options={sortOptions} onchange={handleFilterChange}></lightning-combobox>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </div>
+        </lightning-card>
+
+        <div class="slds-m-top_large">
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+            </template>
+            <template if:false={isLoading}>
+                <template if:true={events.length}>
+                    <template for:each={events} for:item="event">
+                        <div key={event.Id} class="rating-card slds-m-bottom_medium">
+                            <div class="slds-grid slds-wrap slds-grid_align-spread">
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3">
+                                    <p class="slds-text-heading_medium slds-m-bottom_x-small">{event.Name}</p>
+                                    <p class="slds-text-color_weak">
+                                        <lightning-formatted-date-time value={event.Start_Date__c} year="numeric" month="long" day="2-digit"></lightning-formatted-date-time>
+                                    </p>
+                                </div>
+                                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 rating-wrapper">
+                                    <template if:true={event.Average_Rating__c}>
+                                        <p class="rating-score">{event.formattedRating}</p>
+                                        <p class="rating-label">Avg. Rating ({event.Number_of_Ratings__c} reviews)</p>
+                                    </template>
+                                    <template if:false={event.Average_Rating__c}>
+                                        <p class="rating-label">No ratings yet</p>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </template>
+                <template if:false={events.length}>
+                    <div class="empty-state">No events match your filter criteria.</div>
+                </template>
+            </template>
+        </div>
+    </div>
+</template>

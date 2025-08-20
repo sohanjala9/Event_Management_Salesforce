@@ -1,0 +1,33 @@
+.metric-item {
+    text-align: center;
+    border-right: 1px solid #e0e0e0;
+}
+
+.metric-item:last-child {
+    border-right: none;
+}
+
+.metric-value {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: #005294;
+}
+
+.metric-label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+@media (max-width: 768px) {
+    .metric-item {
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 1rem;
+        margin-bottom: 1rem;
+    }
+    .metric-item:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+    }
+}

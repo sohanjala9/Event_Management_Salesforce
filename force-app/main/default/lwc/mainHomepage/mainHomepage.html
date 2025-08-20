@@ -1,0 +1,9 @@
+<template>
+    <template if:true={isSpeaker}>
+        <c-presenter-dashboard></c-presenter-dashboard>
+    </template>
+
+    <template if:true={isAttendeeOrGuest}>
+        <c-carousel></c-carousel>
+    </template>
+</template>

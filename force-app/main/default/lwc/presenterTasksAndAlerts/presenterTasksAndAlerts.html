@@ -1,0 +1,26 @@
+<template>
+    <lightning-card variant="Narrow" icon-name="utility:alert">
+        <h2 slot="title">Tasks & Alerts</h2>
+        <div class="slds-p-around_medium">
+            <template if:true={tasks.length}>
+                <ul>
+                    <template for:each={tasks} for:item="task">
+                        <li key={task.id} class="task-item slds-p-vertical_small">
+                            <div class="slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-col_bump-right">
+                                    <lightning-icon icon-name={task.icon} size="small" class="alert-icon"></lightning-icon>
+                                </div>
+                                <div class="slds-col slds-grow">
+                                    {task.message}
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:false={tasks.length}>
+                <p class="slds-text-align_center">You have no pending tasks or alerts.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

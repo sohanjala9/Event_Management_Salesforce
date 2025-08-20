@@ -1,0 +1,26 @@
+<template>
+    <div class="dashboard-container slds-p-around_large">
+        <div class="slds-m-bottom_large welcome-header">
+            <h1 class="slds-text-heading_large">Welcome, {userName}</h1>
+            <p class="slds-text-body_regular">Here's a summary of your activity. Let's get you ready for your next session!</p>
+        </div>
+
+        <div class="slds-m-bottom_large">
+            <c-key-metrics></c-key-metrics>
+        </div>
+
+        <div class="slds-m-bottom_large">
+            <c-presenter-tasks-and-alerts></c-presenter-tasks-and-alerts>
+        </div>
+
+        <lightning-layout multiple-rows="true" pull-to-boundary="small">
+            <lightning-layout-item size="12" large-device-size="7" padding="around-small">
+                <c-upcoming-sessions-list></c-upcoming-sessions-list>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" large-device-size="5" padding="around-small">
+                <c-quick-links></c-quick-links>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

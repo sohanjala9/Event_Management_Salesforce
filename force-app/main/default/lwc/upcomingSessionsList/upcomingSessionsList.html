@@ -1,0 +1,26 @@
+<template>
+    <lightning-card variant="Narrow" icon-name="utility:event">
+        <h2 slot="title">Your Upcoming Sessions</h2>
+        <div slot="actions">
+            <lightning-button label="View All" onclick={navigateToMySessions}></lightning-button>
+        </div>
+        <div class="slds-p-around_medium">
+            <template if:true={sessions.length}>
+                <ul>
+                    <template for:each={sessions} for:item="session">
+                        <li key={session.Id} class="session-item slds-p-vertical_small">
+                            <p class="session-name">{session.Name}</p>
+                            <p class="session-details">
+                                <lightning-formatted-date-time value={session.Start_Date__c} year="numeric" month="long" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                <span if:true={session.Venue__r.Name}> | {session.Venue__r.Name}</span>
+                            </p>
+                        </li>
+                    </template>
+                </ul>
+            </template>
+            <template if:false={sessions.length}>
+                <p class="slds-text-align_center">You have no upcoming sessions scheduled.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

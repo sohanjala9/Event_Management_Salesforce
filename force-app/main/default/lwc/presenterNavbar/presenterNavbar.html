@@ -1,0 +1,73 @@
+<template>
+    <header class="navbar-container slds-p-horizontal_large">
+        <!-- Logo -->
+        <div class="logo">
+            <!-- Update this link to your presenter site's home page -->
+            <a href="/presenter-portal/">
+                <img src={logoUrl} alt="Summit Sync Logo" class="logo-image"/>
+            </a>
+        </div>
+        
+        <!-- Desktop Navigation Links -->
+        <nav class="nav-links">
+            <ul class="slds-list_horizontal slds-grid slds-grid_vertical-align-center">
+                <!-- Links for Logged-In Presenters -->
+                <template if:true={isMember}>
+                    <li class="slds-p-horizontal_medium"><a href="/presenter-portal/my-sessions">My Sessions</a></li>
+                    <li class="slds-p-horizontal_medium"><a href="/presenter-portal/my-performance-ratings">My Ratings</a></li>
+                    <li class="slds-p-horizontal_medium"><a href="/presenter-portal/attendee-feedback">Attendee Feedback</a></li>
+                    <li class="slds-p-horizontal_medium"><a href="/presenter-portal/collaboration">Collaboration</a></li>
+                    <li class="slds-p-horizontal_medium">
+                        <div class="profile-menu-container">
+                            <button class="profile-button slds-button" onclick={toggleProfileMenu}>
+                                <template if:true={userPhotoUrl}><img src={userPhotoUrl} alt="User Profile" class="profile-avatar"/></template>
+                                <template if:false={userPhotoUrl}><div class="profile-avatar profile-initials" title={userName}>{userInitials}</div></template>
+                                <span class="profile-name slds-m-left_x-small">{userName}</span>
+                                <lightning-icon icon-name="utility:chevrondown" size="x-small" class="slds-m-left_x-small"></lightning-icon>
+                            </button>
+                            <div if:true={isProfileMenuOpen} class="slds-dropdown slds-dropdown_right">
+                                <ul class="slds-dropdown__list" role="menu">
+                                    <li class="slds-dropdown__item" role="presentation"><a href="/presenter-portal/my-profile" role="menuitem"><span class="slds-truncate">My Profile</span></a></li>
+                                    <li class="slds-dropdown__item" role="presentation"><a href="/presenter-portal/help-center" role="menuitem"><span class="slds-truncate">Help Center</span></a></li>
+                                    <li class="slds-dropdown__item" role="presentation"><a href="/presenter-portal/logout" role="menuitem"><span class="slds-truncate">Log Out</span></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                </template>
+
+                <!-- Links for Guests (Not Logged In) -->
+                <template if:true={isGuestUser}>
+                     <li class="slds-p-horizontal_medium"><a href="/presenter-portal/login">Log In</a></li>
+                </template>
+            </ul>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <div class="mobile-menu-toggle">
+            <button class="slds-button slds-button_icon" onclick={toggleMobileMenu}>
+                <lightning-icon icon-name="utility:rows" size="medium" alternative-text="Menu"></lightning-icon>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation -->
+    <template if:true={isMobileMenuOpen}>
+        <div class="mobile-nav-links">
+            <ul class="slds-list">
+                <template if:true={isMember}>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/my-sessions">My Sessions</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/my-performance-ratings">My Ratings</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/attendee-feedback">Attendee Feedback</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/collaboration">Collaboration</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/my-profile">My Profile</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/help-center">Help Center</a></li>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/logout">Log Out</a></li>
+                </template>
+                 <template if:true={isGuestUser}>
+                    <li class="slds-p-vertical_small slds-p-horizontal_large"><a href="/presenter-portal/login">Log In</a></li>
+                </template>
+            </ul>
+        </div>
+    </template>
+</template>

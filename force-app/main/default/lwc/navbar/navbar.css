@@ -3,149 +3,197 @@
     justify-content: space-between;
     align-items: center;
     background-color: #fff;
-    border-bottom: 1px solid #ddd;
-    height: 80px; /* Increased height for larger logo */
-    padding: 0 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    height: 80px;
+    padding: 0 2rem;
 }
-
+ 
 .logo-image {
-    height: 100px; /* Set height as requested */
+    height: 60px;
     width: auto;
     vertical-align: middle;
 }
-
+ 
 /* --- Search Bar Styles --- */
 .search-container {
-    display: none; /* Hidden on mobile by default */
+    display: none;
     flex-grow: 1;
     max-width: 500px;
     margin: 0 2rem;
 }
-
+ 
 .search-bar {
     display: flex;
     align-items: center;
-    border: 1px solid #ccc;
+    border: 1px solid #e0e0e0;
     border-radius: 25px;
     padding: 0.5rem 1rem;
     width: 100%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
 }
-
-.search-input, .location-input {
+ 
+.search-bar:focus-within {
+    border-color: #E55D4A;
+    box-shadow: 0 2px 6px rgba(229, 93, 74, 0.2);
+}
+ 
+.search-input {
+    flex-grow: 1;
     border: none;
     outline: none;
     background: transparent;
+    font-size: 1rem;
+    color: #333;
+    padding-right: 10px;
 }
-
-.search-input {
-    width: 60%;
-}
-
-.location-input {
-    width: 40%;
-}
-
-.search-icon, .location-icon {
+ 
+.search-icon {
     margin-right: 0.5rem;
+    color: #555;
 }
-
-.location-divider {
-    height: 20px;
-    border-left: 1px solid #ccc;
-    margin: 0 0.75rem;
-}
-
+ 
 .search-button {
-    background-color: #E55D4A;
+    background-color: transparent;
     border: none;
-    border-radius: 50%;
-    color: white;
-    padding: 0.6rem;
+    color: #E55D4A;
+    padding: 0;
     cursor: pointer;
-    margin-left: -40px;
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
 }
-
+ 
 /* --- Navigation Links and Profile Menu --- */
 .nav-links {
-    display: none; /* Hidden on mobile */
+    display: none;
 }
-
+ 
+.nav-links ul {
+    margin: 0;
+    padding: 0;
+}
+ 
+.nav-links li {
+    list-style: none;
+}
+ 
 .nav-links a {
-    color: #181818;
+    color: #555;
     text-decoration: none;
     font-weight: 500;
+    position: relative;
+    padding-bottom: 2px;
+    transition: color 0.3s ease;
 }
-
+ 
+.nav-links a:hover {
+    color: #E55D4A;
+}
+ 
+.nav-links a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #E55D4A;
+    transition: width 0.3s ease-out;
+}
+ 
+.nav-links a:hover::after {
+    width: 100%;
+}
+ 
 .profile-menu-container {
     position: relative;
 }
-
+ 
 .profile-button {
     display: flex;
     align-items: center;
-    background: none;
-    border: none;
+    background: transparent;
+    border: 1px solid #e0e0e0;
+    border-radius: 25px;
+    padding: 5px 12px;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
-
+ 
+.profile-button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+}
+ 
 .profile-avatar {
     width: 32px;
     height: 32px;
     border-radius: 50%;
     object-fit: cover;
+    margin-right: 8px;
 }
-
+ 
 .profile-initials {
     display: flex;
     align-items: center;
     justify-content: center;
-    background-color: #0070d2; /* Standard Salesforce blue */
+    background-color: #0070d2;
     color: white;
     font-weight: bold;
+    transition: background-color 0.3s ease;
 }
-
+ 
 .profile-name {
-    font-weight: 500;
+    font-weight: 600;
+    color: #333;
+    margin-right: 5px;
 }
-
+ 
 .slds-dropdown {
     margin-top: 8px;
     display: block;
     position: absolute;
     right: 0;
     background: white;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border: none;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
     z-index: 1001;
     min-width: 150px;
+    padding: 8px 0;
 }
-.slds-dropdown a {
+ 
+.slds-dropdown__item a {
     display: block;
-    padding: 0.75rem 1rem;
+    padding: 10px 20px;
     white-space: nowrap;
+    transition: background-color 0.2s ease;
+    border-radius: 4px;
 }
-.slds-dropdown a:hover {
+ 
+.slds-dropdown__item a:hover {
     background-color: #f3f3f3;
 }
-
+ 
 /* --- Mobile Menu --- */
 .mobile-menu-toggle {
     display: block;
 }
-
+ 
 .mobile-nav-links {
     display: block;
     position: absolute;
-    top: 80px; /* Adjusted for taller navbar */
+    top: 80px;
     left: 0;
     right: 0;
     background-color: #fff;
     border-bottom: 1px solid #ddd;
     z-index: 1000;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    animation: fadeInDown 0.3s ease-out;
 }
-
+ 
 .mobile-nav-links a {
     display: block;
     color: #181818;
@@ -153,7 +201,18 @@
     padding: 1rem;
     border-top: 1px solid #f3f3f3;
 }
-
+ 
+@keyframes fadeInDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+ 
 /* --- Responsive Breakpoints --- */
 @media (min-width: 768px) {
     .nav-links {

@@ -2,29 +2,29 @@ import { LightningElement, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import login from '@salesforce/apex/CommunityLoginController.login';
 import webinarBG from '@salesforce/resourceUrl/webinar';
-
+ 
 export default class LoginForm extends NavigationMixin(LightningElement) {
-    @track username = ''; 
-    @track password = ''; 
-    @track error = ''; 
+    @track username = '';
+    @track password = '';
+    @track error = '';
     @track isLoading = false;
-
+ 
     renderedCallback() {
         const container = this.template.querySelector('.login-container');
         if (container) container.style.backgroundImage = `url(${webinarBG})`;
     }
-
+ 
     handleUsernameChange(event) { this.username = event.target.value; }
     handlePasswordChange(event) { this.password = event.target.value; }
-
+ 
     handleLogin() {
-        if (!this.username || !this.password) { 
-            this.error = 'Please enter both email and password.'; 
-            return; 
+        if (!this.username || !this.password) {
+            this.error = 'Please enter both email and password.';
+            return;
         }
-        this.isLoading = true; 
+        this.isLoading = true;
         this.error = '';
-        
+       
         login({ username: this.username, password: this.password })
             .then(result => {
                 // Check for the success URL from our Apex class.
@@ -44,7 +44,7 @@ export default class LoginForm extends NavigationMixin(LightningElement) {
                 this.isLoading = false;
             });
     }
-
+ 
     navigateToSignUp() { this[NavigationMixin.Navigate]({ type: 'standard__comm__namedPage', attributes: { name: 'Register' } }); }
     navigateToForgotPassword() { this[NavigationMixin.Navigate]({ type: 'standard__comm__namedPage', attributes: { name: 'Forgot_Password' } }); }
 }

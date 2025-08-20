@@ -1,7 +1,52 @@
 <template>
-    <footer class="footer-container">
-        <div class="footer-bottom-bar">
-            <p>&copy; 2025 Summit Sync. All rights reserved.</p>
+    <footer class="footer-container slds-p-vertical_large slds-p-horizontal_large">
+        <div class="slds-grid slds-wrap slds-gutters">
+
+            <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-p-right_large">
+                <img src={logoUrl} alt="Summit Sync Logo" class="footer-logo"/>
+                <p class="about-text slds-m-top_small">
+                    Connecting attendees and speakers to create unforgettable event experiences.
+                </p>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                <h3 class="footer-heading">Navigate</h3>
+                <ul class="slds-list_vertical">
+                    <template if:true={isGuestUser}>
+                        <li><a href="/SummitSync/events">Events</a></li>
+                        <li><a href="/SummitSync/aboutus">About Us</a></li>
+                        <li><a href="/SummitSync/login">Log In</a></li>
+                        <li><a href="/SummitSync/SelfRegister">Sign Up</a></li>
+                    </template>
+                    <template if:true={isMember}>
+                        <li><a href="/SummitSync/events">Events</a></li>
+                        <li><a href="/SummitSync/myevents">My Events</a></li>
+                        <li><a href="/SummitSync/feedback">Feedback</a></li>
+                        <li><a href="/SummitSync/profilepage">My Profile</a></li>
+                        <li><a href="/SummitSync/helpcenter">Help Center</a></li>
+                        <li><a href="/SummitSync/logout">Log Out</a></li>
+                    </template>
+                </ul>
+            </div>
+
+            <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3">
+                <h3 class="footer-heading">Connect With Us</h3>
+                <div class="social-links">
+                    <a href="https://www.instagram.com" target="_blank" class="social-icon">
+                        <lightning-icon icon-name="utility:socialshare" alternative-text="Instagram"></lightning-icon>
+                    </a>
+                    <a href="https://www.facebook.com" target="_blank" class="social-icon">
+                        <lightning-icon icon-name="utility:facebook" alternative-text="Facebook"></lightning-icon>
+                    </a>
+                    <a href="mailto:support@summitsync.com" class="social-icon">
+                        <lightning-icon icon-name="utility:email" alternative-text="Email"></lightning-icon>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-bottom slds-text-align_center slds-m-top_large">
+            <p>&copy; 2025 Summit Sync. All Rights Reserved.</p>
         </div>
     </footer>
 </template>

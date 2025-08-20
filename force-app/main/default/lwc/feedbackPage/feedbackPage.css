@@ -60,7 +60,7 @@
 .spinner-container {
     height: 200px;
 }
-
+ 
 /* Fancy Modal Styles */
 .fancy-modal .slds-modal__header {
     background-color: #f9fafb;
@@ -96,4 +96,40 @@
 .book-now-button:hover {
     box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
     transform: translateY(-2px);
+}
+ 
+/* Add these new styles to your existing CSS file */
+.section-title {
+    color: #111827;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e5e7eb;
+}
+ 
+.submitted-card {
+    background-color: #f9fafb; /* Slightly different background */
+}
+ 
+.submitted-feedback-details {
+    margin-top: auto; /* Pushes content to the bottom */
+    padding-top: 1rem;
+    border-top: 1px solid #e5e7eb;
+}
+ 
+.feedback-subtitle {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+ 
+.feedback-comments {
+    font-size: 0.9rem;
+    color: #374151;
+    font-style: italic;
+    white-space: pre-wrap; /* Respects line breaks */
+    background: #f3f4f6;
+    padding: 0.5rem;
+    border-radius: 6px;
 }

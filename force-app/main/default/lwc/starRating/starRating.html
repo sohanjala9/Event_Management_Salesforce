@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-form-element__control">
+        <template for:each={stars} for:item="star">
+            <span key={star.index} class={starContainerClass} data-index={star.index} onclick={handleStarClick}>
+                <lightning-icon
+                    icon-name={star.iconName}
+                    size="medium"
+                    variant={star.variant}
+                    class={star.iconClass}>
+                </lightning-icon>
+            </span>
+        </template>
+    </div>
+</template>
+ 

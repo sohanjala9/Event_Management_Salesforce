@@ -2,7 +2,7 @@
     <div class="logout-container">
         <div class="slds-modal slds-fade-in-open">
             <div class="slds-modal__container slds-text-align_center">
-
+ 
                 <!-- Step 1: Confirmation Dialog -->
                 <template if:false={hasLoggedOut}>
                     <div class="slds-modal__header">
@@ -20,7 +20,7 @@
                         </div>
                     </div>
                 </template>
-
+ 
                 <!-- Step 2: Success Message -->
                 <template if:true={hasLoggedOut}>
                     <div class="slds-modal__content slds-p-around_large">
@@ -32,7 +32,7 @@
                         <lightning-button variant="brand" label="Return to Login Page" onclick={handleReturnToLogin}></lightning-button>
                     </div>
                 </template>
-
+ 
             </div>
         </div>
     </div>

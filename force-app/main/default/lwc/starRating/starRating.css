@@ -1,0 +1,13 @@
+.star-icon {
+    cursor: pointer;
+    padding: 0 2px;
+}
+ 
+.star-icon.read-only {
+    cursor: default;
+}
+ 
+.unselected-star {
+    /* This rule styles the 'default' variant icons to be grey */
+    --slds-c-icon-color-fill: #a8a8a8;
+}

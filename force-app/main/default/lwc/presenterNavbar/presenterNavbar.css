@@ -1,0 +1,103 @@
+/* Main container for the navbar */
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #ffffff;
+    height: 70px;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logo styling */
+.logo-image {
+    height: 45px;
+}
+
+/* Desktop navigation links container */
+.nav-links {
+    display: none; /* Hidden by default, shown on larger screens */
+}
+
+.nav-links ul {
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    transition: color 0.2s ease-in-out;
+}
+
+.nav-links a:hover {
+    color: #0070d2; /* Salesforce blue */
+}
+
+/* Profile menu styling */
+.profile-menu-container {
+    position: relative;
+}
+
+.profile-button {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.profile-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0070d2;
+    color: white;
+    font-weight: bold;
+}
+
+.profile-name {
+    font-weight: 500;
+}
+
+/* Mobile menu styling */
+.mobile-menu-toggle {
+    display: block; /* Shown by default, hidden on larger screens */
+}
+
+.mobile-nav-links {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e0e0e0;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    z-index: 999;
+}
+
+.mobile-nav-links a {
+    display: block;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Responsive design for larger screens */
+@media (min-width: 768px) {
+    .nav-links {
+        display: block;
+    }
+    .mobile-menu-toggle {
+        display: none;
+    }
+}

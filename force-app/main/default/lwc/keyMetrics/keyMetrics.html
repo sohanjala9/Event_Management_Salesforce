@@ -1,0 +1,30 @@
+<template>
+    <lightning-card variant="Narrow" icon-name="utility:metrics">
+        <h2 slot="title">Your At-a-Glance Stats</h2>
+        <div class="slds-p-around_medium">
+            <template if:true={metrics}>
+                <lightning-layout multiple-rows="true">
+                    <lightning-layout-item size="6" medium-device-size="3" padding="around-small" class="metric-item">
+                        <p class="metric-value">{metrics.upcomingSessions}</p>
+                        <p class="metric-label">Upcoming Sessions</p>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" medium-device-size="3" padding="around-small" class="metric-item">
+                        <p class="metric-value">{metrics.totalSessions}</p>
+                        <p class="metric-label">Total Sessions</p>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" medium-device-size="3" padding="around-small" class="metric-item">
+                        <p class="metric-value">{formattedRating}</p>
+                        <p class="metric-label">Overall Avg. Rating</p>
+                    </lightning-layout-item>
+                    <lightning-layout-item size="6" medium-device-size="3" padding="around-small" class="metric-item">
+                        <p class="metric-value">{metrics.totalRatings}</p>
+                        <p class="metric-label">Total Reviews</p>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+            <template if:true={error}>
+                <p>Could not load metrics.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

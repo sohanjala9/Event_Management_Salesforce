@@ -5,10 +5,9 @@
             We're always listening. Here are some improvements we've made thanks to suggestions from guests like you.
         </p>
 
-        <lightning-layout multiple-rows="true" pull-to-boundary="small">
+        <div class="cards-container">
             <template for:each={improvements} for:item="item">
-                <lightning-layout-item key={item.id} size="12" medium-size="4" padding="around-small">
-                    
+                <div key={item.id} class="card-wrapper">
                     <div class="improvement-card">
                         <div class="icon-container">
                             <lightning-icon icon-name={item.icon} size="medium"></lightning-icon>
@@ -16,9 +15,8 @@
                         <h3 class="slds-text-heading_small">{item.title}</h3>
                         <p class="slds-m-top_small">{item.description}</p>
                     </div>
-
-                </lightning-layout-item>
+                </div>
             </template>
-        </lightning-layout>
+        </div>
     </div>
 </template>

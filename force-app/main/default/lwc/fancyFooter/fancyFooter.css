@@ -1,73 +1,68 @@
 .footer-container {
-    background-color: #1a1a1a; /* Dark background */
-    color: #a8a8a8; /* Light gray text */
+    background-color: #1e1e1e; /* A dark charcoal background */
+    color: #a0a0a0;
+    font-size: 0.95rem;
 }
 
-.footer-content {
-    max-width: 1200px;
-    margin: 0 auto;
+.footer-logo {
+    height: 50px;
+    filter: brightness(0) invert(1); /* Makes your logo white */
 }
 
-.logo {
-    font-size: 1.75rem;
-    font-weight: bold;
-    color: #E55D4A; /* Summit Sync Brand Color */
+.about-text {
+    line-height: 1.6;
 }
 
 .footer-heading {
-    font-size: 1rem;
+    font-size: 1.1rem;
     font-weight: 600;
-    color: #ffffff; /* White headings */
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
     margin-bottom: 1rem;
+    color: #ffffff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
 .footer-container ul {
     list-style: none;
     padding: 0;
+    margin: 0;
 }
 
-.footer-container ul li {
+.footer-container li {
     margin-bottom: 0.75rem;
 }
 
 .footer-container a {
-    color: #a8a8a8;
+    color: #a0a0a0;
     text-decoration: none;
     transition: color 0.2s ease-in-out;
 }
 
 .footer-container a:hover {
-    color: #ffffff; /* White on hover */
+    color: #E55D4A; /* Orange theme color on hover */
 }
 
-.social-icons a {
-    display: inline-block;
-    background-color: #333;
-    color: #fff;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    margin-right: 0.5rem;
-    text-align: center;
-    line-height: 40px; /* Vertically center the icon */
-    transition: background-color 0.2s;
+.social-links {
+    display: flex;
+    align-items: center;
 }
 
-.social-icons a:hover {
-    background-color: #E55D4A;
+.social-icon {
+    margin-right: 1.5rem;
 }
 
-/* SLDS override to make the social icons white */
-.social-icons lightning-icon {
-    --sds-c-icon-color-default: white;
-    padding-top: 8px; /* Manual adjustment for icon alignment */
+.social-icon lightning-icon {
+    --sds-c-icon-color-foreground-default: #a0a0a0;
+    transition: all 0.2s ease-in-out;
 }
 
-.footer-bottom-bar {
-    background-color: #000;
-    text-align: center;
-    padding: 1rem;
-    font-size: 0.875rem;
+.social-icon:hover lightning-icon {
+    --sds-c-icon-color-foreground-default: #E55D4A; /* Orange theme color on hover */
+    transform: scale(1.2);
+}
+
+.footer-bottom {
+    border-top: 1px solid #444;
+    padding-top: 1.5rem;
+    font-size: 0.85rem;
 }

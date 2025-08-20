@@ -1,0 +1,42 @@
+.component-container {
+    background-color: #f3f4f6;
+    border-radius: 8px;
+}
+
+.profile-photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.profile-initials {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #005294;
+    color: white;
+    font-size: 3rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.profile-info {
+    border-left: 1px solid #d8dde6;
+}
+
+@media (max-width: 768px) {
+    .profile-info {
+        border-left: none;
+        border-top: 1px solid #d8dde6;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        padding-left: 0 !important;
+    }
+}

@@ -1,0 +1,70 @@
+<template>
+    <div class="component-container slds-p-around_large">
+        <div class="header-section">
+            <h1 class="slds-text-heading_large">My Sessions</h1>
+            <div class="slds-button-group" role="group">
+                <button class={upcomingButtonClass} onclick={showUpcoming}>Upcoming</button>
+                <button class={pastButtonClass} onclick={showPast}>Past</button>
+            </div>
+        </div>
+
+        <div if:true={isUpcomingActive}>
+            <template if:true={upcomingSessions.length}>
+                <template for:each={upcomingSessions} for:item="event">
+                    <div key={event.Id} class="session-card slds-m-vertical_medium">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-p-right_medium details-section">
+                                <p class="session-name">{event.Name}</p>
+                                <p class="session-detail">
+                                    <lightning-icon icon-name="utility:clock" size="x-small"></lightning-icon>
+                                    <span class="slds-m-left_x-small">
+                                        <lightning-formatted-date-time value={event.Start_Date__c} weekday="long" year="numeric" month="long" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                    </span>
+                                </p>
+                                <p class="session-detail">
+                                    <lightning-icon icon-name="utility:location" size="x-small"></lightning-icon>
+                                    <span class="slds-m-left_x-small" if:true={event.Venue__r.Name}>{event.Venue__r.Name}</span>
+                                    <span class="slds-m-left_x-small" if:false={event.Venue__r.Name}>Venue To Be Confirmed</span>
+                                </p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 action-section upcoming">
+                                <lightning-icon icon-name="utility:edit" size="small"></lightning-icon>
+                                <span>Manage Session</span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            <template if:false={upcomingSessions.length}>
+                <div class="empty-state">You have no upcoming sessions scheduled.</div>
+            </template>
+        </div>
+
+        <div if:true={isPastActive}>
+            <template if:true={pastSessions.length}>
+                <template for:each={pastSessions} for:item="event">
+                    <div key={event.Id} class="session-card slds-m-vertical_medium">
+                        <div class="slds-grid slds-wrap">
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_8-of-12 slds-p-right_medium details-section">
+                                <p class="session-name">{event.Name}</p>
+                                <p class="session-detail">
+                                    <lightning-icon icon-name="utility:clock" size="x-small"></lightning-icon>
+                                    <span class="slds-m-left_x-small">
+                                        <lightning-formatted-date-time value={event.Start_Date__c} year="numeric" month="long" day="2-digit"></lightning-formatted-date-time>
+                                    </span>
+                                </p>
+                            </div>
+                            <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12 action-section past">
+                                <lightning-icon icon-name="utility:like" size="small"></lightning-icon>
+                                <span>View Ratings</span>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </template>
+            <template if:false={pastSessions.length}>
+                <div class="empty-state">You have no past sessions.</div>
+            </template>
+        </div>
+    </div>
+</template>

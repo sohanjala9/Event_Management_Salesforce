@@ -1,0 +1,58 @@
+<template>
+    <div class="component-container slds-p-around_large">
+        <h1 class="slds-text-heading_large page-title">Attendee Feedback Details</h1>
+        <p class="slds-text-body_regular slds-m-bottom_large">Select one of your past events to review the detailed comments and feedback submitted by attendees.</p>
+
+        <lightning-layout>
+            <lightning-layout-item size="12" medium-device-size="4" class="event-list-container">
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium">Select an Event</h2>
+                <template if:true={pastEvents.length}>
+                    <template for:each={pastEvents} for:item="event">
+                        <div key={event.Id} class={event.cardClass} data-id={event.Id} onclick={handleEventSelection}>
+                            <p class="event-name">{event.Name}</p>
+                            <p class="event-date">
+                                <lightning-formatted-date-time value={event.Start_Date__c} year="numeric" month="long"></lightning-formatted-date-time>
+                            </p>
+                        </div>
+                    </template>
+                </template>
+                 <template if:false={pastEvents.length}>
+                    <p>You have no past events with feedback.</p>
+                </template>
+            </lightning-layout-item>
+
+            <lightning-layout-item size="12" medium-device-size="8" class="feedback-details-container">
+                <template if:true={isLoading}>
+                    <lightning-spinner alternative-text="Loading..."></lightning-spinner>
+                </template>
+                <template if:false={isLoading}>
+                    <template if:true={selectedEventName}>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_medium">Feedback for "{selectedEventName}"</h2>
+                        <template if:true={feedbackComments.length}>
+                            <template for:each={feedbackComments} for:item="feedback">
+                                <div key={feedback.Id} class="feedback-card slds-m-bottom_small">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <div class="rating-icon">
+                                            <lightning-icon icon-name="utility:favorite" size="small" class="star-icon"></lightning-icon>
+                                            <span class="rating-text">{feedback.Rating__c} / 5</span>
+                                        </div>
+                                        <p class="slds-text-color_weak slds-m-left_small">
+                                            Submitted: <lightning-formatted-date-time value={feedback.Submitted_Date__c} month="long" day="2-digit"></lightning-formatted-date-time>
+                                        </p>
+                                    </div>
+                                    <blockquote class="slds-m-top_small">{feedback.Comments__c}</blockquote>
+                                </div>
+                            </template>
+                        </template>
+                        <template if:false={feedbackComments.length}>
+                            <div class="empty-state">No written comments were submitted for this event.</div>
+                        </template>
+                    </template>
+                    <template if:false={selectedEventName}>
+                        <div class="empty-state">Please select an event from the left to view feedback.</div>
+                    </template>
+                </template>
+            </lightning-layout-item>
+        </lightning-layout>
+    </div>
+</template>

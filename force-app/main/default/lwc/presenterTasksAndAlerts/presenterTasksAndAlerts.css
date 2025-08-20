@@ -1,0 +1,12 @@
+.task-item {
+    border-bottom: 1px solid #e0e0e0;
+    font-size: 0.9rem;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+.alert-icon {
+    --sds-c-icon-color-foreground-default: #c23934; /* A red color for alerts */
+}

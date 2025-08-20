@@ -1,16 +1,15 @@
-<!-- feedbackPage.html -->
 <template>
     <div class="slds-p-around_large page-container">
         <h1 class="slds-text-heading_large slds-text-align_center slds-m-bottom_large title">Event Feedback</h1>
-
+ 
         <template if:true={isLoading}>
             <div class="spinner-container"><lightning-spinner size="medium"></lightning-spinner></div>
         </template>
-        
+       
         <template if:false={isLoading}>
             <template if:true={eventsForFeedback}>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium section-title">Awaiting Your Feedback</h2>
                 <div class="slds-grid slds-wrap slds-gutters">
-                    <!-- Event Card Loop -->
                     <template for:each={eventsForFeedback} for:item="event">
                         <div key={event.eventId} class="slds-col slds-size_1-of-1 slds-large-size_1-of-3 slds-p-bottom_medium">
                             <div class="event-card">
@@ -27,54 +26,102 @@
                     </template>
                 </div>
             </template>
-            <template if:false={eventsForFeedback}>
+ 
+            <template if:true={submittedFeedbacks}>
+                <h2 class="slds-text-heading_medium slds-m-bottom_medium slds-m-top_large section-title">Your Submitted Feedback</h2>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={submittedFeedbacks} for:item="feedback">
+                        <div key={feedback.eventId} class="slds-col slds-size_1-of-1 slds-large-size_1-of-3 slds-p-bottom_medium">
+                            <div class="event-card submitted-card">
+                                <img src={feedback.imageUrl} alt={feedback.eventName} class="event-image"/>
+                                <div class="event-details">
+                                    <h3 class="slds-text-heading_small event-name">{feedback.eventName}</h3>
+                                    <p class="slds-text-body_small slds-text-color_weak event-date">
+                                        Ended on <lightning-formatted-date-time value={feedback.eventEndDate} month="short" day="2-digit" year="numeric"></lightning-formatted-date-time>
+                                    </p>
+                                    <div class="submitted-feedback-details">
+                                        <h4 class="feedback-subtitle">Your Rating:</h4>
+                                        <c-star-rating rating={feedback.rating} read-only="true"></c-star-rating>
+                                        <template if:true={feedback.comments}>
+                                            <h4 class="feedback-subtitle">Your Comments:</h4>
+                                            <p class="feedback-comments">{feedback.comments}</p>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </template>
+ 
+            <template if:false={hasContent}>
                 <div class="slds-box slds-text-align_center slds-p-around_large">
                     <p>You have no past events to provide feedback for at this time.</p>
                 </div>
             </template>
         </template>
     </div>
-
-    <!-- Feedback Modal -->
+ 
     <template if:true={isModalOpen}>
         <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
-            <div class="slds-modal__container fancy-modal">
-                <header class="slds-modal__header">
-                    <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModal}><lightning-icon icon-name="utility:close" size="medium"></lightning-icon></button>
-                    <h2 class="slds-text-heading_medium">Feedback for {selectedEvent.eventName}</h2>
-                </header>
-                
-                <div class="slds-modal__content slds-p-around_large">
-                    <template if:false={isSuccess}>
-                        <lightning-combobox
-                            label="Overall Rating"
-                            value={rating}
-                            placeholder="- Select a Rating -"
-                            options={ratingOptions}
-                            onchange={handleRatingChange}
-                            required
-                            class="slds-m-bottom_medium">
-                        </lightning-combobox>
-                        <lightning-textarea
-                            label="Comments"
-                            value={comments}
-                            onchange={handleCommentsChange}
-                            placeholder="Tell us about your experience...">
-                        </lightning-textarea>
-                        <template if:true={error}><div class="slds-text-color_error slds-m-top_small">{error}</div></template>
-                    </template>
-                    <template if:true={isSuccess}>
-                        <div class="slds-text-align_center">
-                            <lightning-icon icon-name="action:approval" size="large" variant="success"></lightning-icon>
-                            <h2 class="slds-text-heading_medium slds-m-top_medium">Thank You!</h2>
-                            <p class="slds-m-top_small">Your feedback has been submitted.</p>
+            <div class="slds-modal__container">
+   
+                <template if:true={isSuccess}>
+                    <div class="slds-modal__content slds-p-around_large slds-text-align_center">
+                        <div class="success-icon-container slds-m-bottom_medium">
+                             <lightning-icon icon-name="utility:success" variant="success" size="large"></lightning-icon>
                         </div>
-                    </template>
-                </div>
-                <footer class="slds-modal__footer">
-                    <button class="close-button" onclick={closeModal}>Close</button>
-                    <button if:false={isSuccess} class="book-now-button" onclick={handleSubmitFeedback} disabled={isSubmitting}>Submit Feedback</button>
-                </footer>
+                        <h2 class="slds-text-heading_medium slds-m-bottom_small">Thank You!</h2>
+                        <p>Your feedback has been submitted successfully.</p>
+                    </div>
+                    <div class="slds-modal__footer">
+                        <button class="slds-button slds-button_brand" onclick={closeModal}>Close</button>
+                    </div>
+                </template>
+   
+                <template if:false={isSuccess}>
+                    <header class="slds-modal__header">
+                        <button class="slds-button slds-button_icon slds-modal__close" title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" size="medium"></lightning-icon>
+                            <span class="slds-assistive-text">Close</span>
+                        </button>
+                        <h2 class="slds-modal__title slds-hyphenate">Feedback for {selectedEvent.eventName}</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                       
+                        <div class="slds-form-element slds-m-bottom_medium">
+                            <label class="slds-form-element__label" for="rating">
+                                <abbr class="slds-required" title="required">*</abbr> Your Rating
+                            </label>
+                            <div class="slds-form-element__control">
+                                <c-star-rating onratingchange={handleRatingChange}></c-star-rating>
+                            </div>
+                        </div>
+   
+                        <lightning-textarea
+                            name="comments"
+                            label="Comments (Optional)"
+                            value={comments}
+                            onchange={handleCommentsChange}>
+                        </lightning-textarea>
+   
+                        <template if:true={error}>
+                            <div class="slds-text-color_error slds-m-top_small">{error}</div>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <button class="slds-button slds-button_neutral" onclick={closeModal} disabled={isSubmitting}>Cancel</button>
+                        <button class="slds-button slds-button_brand" onclick={handleSubmitFeedback} disabled={isSubmitting}>
+                            <template if:true={isSubmitting}>
+                                <lightning-spinner variant="brand" size="x-small" class="slds-m-right_x-small"></lightning-spinner>
+                                Submitting...
+                            </template>
+                            <template if:false={isSubmitting}>
+                                Submit
+                            </template>
+                        </button>
+                    </footer>
+                </template>
             </div>
         </section>
         <div class="slds-backdrop slds-backdrop_open"></div>

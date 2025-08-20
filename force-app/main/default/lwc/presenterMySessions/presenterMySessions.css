@@ -1,0 +1,88 @@
+.component-container {
+    background-color: #f3f4f6; /* Light grey page background */
+    border-radius: 8px;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #d8dde6;
+}
+
+.session-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    overflow: hidden; /* Important for the two-column layout */
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.session-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+}
+
+.details-section {
+    padding: 1.5rem;
+}
+
+.session-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #080707;
+}
+
+.session-detail {
+    color: #3e3e3c;
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+    margin-top: 0.75rem;
+}
+
+.session-detail lightning-icon {
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+}
+
+.action-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    color: white;
+    font-weight: bold;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.action-section.upcoming {
+    background-color: #0070d2; /* Salesforce Blue */
+}
+.action-section.upcoming:hover {
+    background-color: #005294;
+}
+
+.action-section.past {
+    background-color: #3e3e3c; /* Dark Grey */
+}
+.action-section.past:hover {
+    background-color: #080707;
+}
+
+.action-section lightning-icon {
+    margin-bottom: 0.5rem;
+    --sds-c-icon-color-foreground-default: white;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 3rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    margin-top: 1.5rem;
+}
